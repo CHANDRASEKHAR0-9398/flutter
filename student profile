@@ -1,0 +1,119 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: const StudentProfile(),
+    );
+  }
+}
+
+class StudentProfile extends StatelessWidget {
+  const StudentProfile({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Student Profile"),
+        centerTitle: true,
+      ),
+      body: Center(
+        child: Container(
+          width: 320,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: Colors.lightBlue.shade50,
+            border: Border.all(color: Colors.blue, width: 2),
+            borderRadius: BorderRadius.circular(15),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Student Image
+              const CircleAvatar(
+                radius: 50,
+                backgroundImage: AssetImage("assets/images/student.jpg"),
+              ),
+
+              const SizedBox(height: 20),
+
+              // Name
+              Container(
+                padding: const EdgeInsets.all(10),
+                color: Colors.white,
+                child: const Text(
+                  "VANA CHANDRASEKHAR",
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              // Student ID
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                color: Colors.white,
+                child: const Text(
+                  "Student ID : 25PA5A0537",
+                  style: TextStyle(fontSize: 16),
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              // Department
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                color: Colors.white,
+                child: const Text(
+                  "Department : Computer Science",
+                  style: TextStyle(fontSize: 16),
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              // Email
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                color: Colors.white,
+                child: const Text(
+                  "Email : student@gmail.com",
+                  style: TextStyle(fontSize: 16),
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              // Phone
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                color: Colors.white,
+                child: const Text(
+                  "Phone : 9876543210",
+                  style: TextStyle(fontSize: 16),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
