@@ -1,0 +1,69 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: const ResponsiveUI(),
+    );
+  }
+}
+
+class ResponsiveUI extends StatelessWidget {
+  const ResponsiveUI({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    double width = MediaQuery.of(context).size.width;
+
+    String screen = width < 600
+        ? "Mobile Screen"
+        : width < 1000
+            ? "Tablet Screen"
+            : "Large Screen";
+
+    double fontSize = width < 600
+        ? 24
+        : width < 1000
+            ? 28
+            : 32;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(screen),
+        backgroundColor: Colors.transparent,
+      ),
+      extendBodyBehindAppBar: true,
+      body: Stack(
+        children: [
+          // Background wallpaper
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/bg.jpg',
+              fit: BoxFit.cover,
+            ),
+          ),
+
+          // Text
+          Center(
+            child: Text(
+              "This is a $screen UI",
+              style: TextStyle(
+                fontSize: fontSize,
+                color: Color(0xffe32020),
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
