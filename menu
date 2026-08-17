@@ -1,0 +1,197 @@
+  import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Menu App',
+      home: const HomePage(),
+    );
+  }
+}
+
+// Home Page
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Home Page'),
+      ),
+      drawer: const AppMenu(),
+      body: const Center(
+        child: Text(
+          'Welcome to the Home Page',
+          style: TextStyle(fontSize: 22),
+        ),
+      ),
+    );
+  }
+}
+
+// Menu List
+class AppMenu extends StatelessWidget {
+  const AppMenu({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Drawer(
+      child: ListView(
+        children: [
+          const DrawerHeader(
+            child: Center(
+              child: Text(
+                'Menu',
+                style: TextStyle(fontSize: 25),
+              ),
+            ),
+          ),
+
+          // Home
+          ListTile(
+            leading: const Icon(Icons.home),
+            title: const Text('Home'),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const HomePage(),
+                ),
+              );
+            },
+          ),
+
+          // Services
+          ListTile(
+            leading: const Icon(Icons.miscellaneous_services),
+            title: const Text('Services'),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const ServicesPage(),
+                ),
+              );
+            },
+          ),
+
+          // Feedback
+          ListTile(
+            leading: const Icon(Icons.feedback),
+            title: const Text('Feedback'),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const FeedbackPage(),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// Services Page
+class ServicesPage extends StatelessWidget {
+  const ServicesPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Services Page'),
+      ),
+      drawer: const AppMenu(),
+      body: const Center(
+        child: Text(
+          'We provide various services to our customers.',
+          style: TextStyle(fontSize: 20),
+          textAlign: TextAlign.center,
+        ),
+      ),
+    );
+  }
+}
+
+// Feedback Page
+class FeedbackPage extends StatefulWidget {
+  const FeedbackPage({super.key});
+
+  @override
+  State<FeedbackPage> createState() => _FeedbackPageState();
+}
+
+class _FeedbackPageState extends State<FeedbackPage> {
+  // TextEditingController
+  final TextEditingController feedbackController =
+      TextEditingController();
+
+  String message = '';
+
+  void submitFeedback() {
+    setState(() {
+      message = 'Feedback Submitted';
+    });
+  }
+
+  @override
+  void dispose() {
+    feedbackController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Feedback Page'),
+      ),
+      drawer: const AppMenu(),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          children: [
+            TextField(
+              controller: feedbackController,
+              decoration: const InputDecoration(
+                labelText: 'Enter your feedback',
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            ElevatedButton(
+              onPressed: submitFeedback,
+              child: const Text('Submit'),
+            ),
+
+            const SizedBox(height: 20),
+
+            Text(
+              message,
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+      
+     
